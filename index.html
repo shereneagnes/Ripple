@@ -1,0 +1,367 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>RIPPLE — One decision. Infinite consequences.</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="theme-color" content="#070b1f">
+<meta name="color-scheme" content="dark">
+<style>
+:root{--bg:#070b1f;--b:#2a3566;--t:#e8ecff;--m:#8d97c7;--bl:#4f8cff;--pu:#a56bff;--gr:#34d399;--or:#fb923c;--rd:#f87171;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(900px 600px at 85% -10%,#2b1a6b88,transparent),radial-gradient(800px 500px at 0 10%,#1b3a8a66,transparent),var(--bg);color:var(--t);min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#070b1f;z-index:30}
+h1,h2,h3{margin:.3em 0;letter-spacing:-.02em}.m{color:var(--m)}a{color:inherit}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;gap:14px;align-items:center;padding:10px 18px;background:#070b1fea;backdrop-filter:blur(10px);border-bottom:1px solid var(--b)}
+.logo{font-weight:800;letter-spacing:.25em;text-decoration:none;background:linear-gradient(90deg,var(--bl),var(--pu));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1}nav a{padding:6px 12px;border-radius:99px;text-decoration:none;color:var(--m);white-space:nowrap}nav a.on,nav a:hover{background:#1a2455;color:var(--t)}
+.btn,.chip,select,input,textarea{font:inherit;color:var(--t);background:#121a44;border:1px solid var(--b);border-radius:10px;padding:7px 12px}
+.btn,.chip{cursor:pointer}.btn:hover,.chip:hover{border-color:var(--bl)}.btn.p{background:linear-gradient(90deg,#3b6cf0,#7c4dff);border:0;padding:11px 22px;font-weight:600;text-decoration:none;display:inline-block}
+.chip{padding:4px 10px;border-radius:99px;font-size:12.5px;margin:2px}.chip.on{background:#2a3d9a;border-color:var(--bl)}.chip.alt.on{background:#5a2fa8;border-color:var(--pu)}
+.chip .bar{display:inline-block;height:5px;background:var(--bl);border-radius:3px;margin:0 4px;vertical-align:middle}
+select,input,textarea{width:100%;margin:3px 0}textarea{min-height:60px;resize:vertical}label{display:block;margin:10px 0 2px;color:var(--m);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.v{display:none;padding:14px 18px;max-width:1500px;margin:auto}.v.on{display:block}
+.card{background:#111836cc;border:1px solid var(--b);border-radius:16px;padding:16px;backdrop-filter:blur(6px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;min-height:70vh}.hero h1{font-size:clamp(34px,5vw,62px);line-height:1.05}
+.hero svg{width:100%;height:auto;max-height:480px}
+@keyframes pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}@keyframes pls{0%{r:20;opacity:.7}100%{r:150;opacity:0}}@keyframes ln{from{stroke-dashoffset:200}to{stroke-dashoffset:0}}
+.hero .n{transform-box:fill-box;transform-origin:center;animation:pop .6s both}.hero .l{stroke-dasharray:200;animation:ln .8s both}.hero .pl{fill:none;stroke:#6b8cff;animation:pls 3.5s infinite}
+.sec{margin:56px 0}.sec h2{font-size:28px}.sc{cursor:pointer;transition:.2s}.sc:hover{border-color:var(--pu);transform:translateY(-3px)}
+.pg{display:grid;grid-template-columns:230px 1fr 300px;gap:10px;align-items:start}
+.side{max-height:calc(100vh - 150px);overflow:auto}.gw{position:relative;height:calc(100vh - 190px);min-height:430px;border-radius:16px;overflow:hidden;border:1px solid var(--b);background:#0a1029}
+#svg{width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+.tb{position:absolute;top:8px;left:8px;right:8px;display:flex;flex-wrap:wrap;gap:4px;z-index:2}.tb .btn{padding:4px 9px;font-size:12.5px;background:#121a44ee}
+.lg{position:absolute;bottom:8px;left:10px;font-size:11px;color:var(--m);display:flex;gap:10px;flex-wrap:wrap}.lg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:3px}
+.row{display:flex;gap:6px}.tabs{display:flex;flex-wrap:wrap}#tl{margin-top:10px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.br{display:grid;grid-template-columns:110px 1fr 40px;gap:8px;align-items:center;margin:5px 0;font-size:13px}.br i{height:10px;background:#1a2455;border-radius:5px;overflow:hidden}.br b{display:block;height:100%;border-radius:5px}.br em{font-style:normal;text-align:right;color:var(--m)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin:2px}
+.warn{font-size:12px;color:var(--or);margin:6px 0}
+#md{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:50;padding:16px}#md.on{display:grid}#md .card{max-width:480px;background:#0d1331}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1d2a63;border:1px solid var(--bl);padding:10px 18px;border-radius:12px;z-index:60;display:none;max-width:90vw}
+.rep h3{border-bottom:1px solid var(--b);padding-bottom:4px;margin-top:22px}.rep td,.rep th{padding:3px 10px;text-align:left}
+.ai{border-color:#5b4bd8;background:#14123a}
+#ab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40}
+#cp{position:fixed;right:16px;bottom:calc(64px + env(safe-area-inset-bottom,0px));width:min(380px,94vw);z-index:40;display:none;background:#0d1331}#cp.on{display:block}#cm{max-height:280px;overflow:auto;margin:6px 0}
+#pp{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(660px,94vw);z-index:45;display:none;background:#0d1331}#pp.on{display:block}
+@media(max-width:1000px){.pg{grid-template-columns:1fr}.gw{height:62vh;order:-1}.side{max-height:none}.hero{grid-template-columns:1fr}}
+@media print{header,.noprint,#toast{display:none!important}body{background:#fff;color:#000}.card{background:#fff;border-color:#bbb}.m{color:#444}body::before{display:none}}
+</style></head><body>
+<header><a class="logo" href="#home">RIPPLE</a><nav><a href="#play">Playground</a><a href="#compare">Parallel futures</a><a href="#impact">Impact</a><a href="#create">Create</a><a href="#report">Report</a></nav><button class="btn" id="hq" title="Tutorial">?</button></header>
+
+<main>
+<section class="v" id="v-home"><div class="hero"><div><p class="m">RIPPLE · One decision. Infinite consequences.</p><h1>What if one decision changed everything?</h1><p class="m" style="font-size:17px">Explore the possible consequences of your decisions. Follow the chain reaction. Discover futures you never considered.</p><p><a class="btn p" href="#play">Explore a Scenario</a> <a class="btn" href="#create">Create Your Own</a> <button class="btn" id="demo">▶ Demo mode</button></p></div><svg id="hs" viewBox="0 0 600 420"></svg></div>
+<div class="sec"><h2>How RIPPLE works</h2><div class="grid"><div class="card"><h3>1 · Decide</h3><p class="m">Pick a scenario or write your own decision.</p></div><div class="card"><h3>2 · Follow the chain</h3><p class="m">Expand nodes to reveal second- and third-order consequences.</p></div><div class="card"><h3>3 · Change the “what if”</h3><p class="m">Switch to alternative futures and compare how outcomes diverge.</p></div></div></div>
+<div class="sec"><h2>Featured simulations</h2><div class="grid" id="feat"></div></div>
+<div class="sec"><h2>Explore the possibilities</h2><div class="grid"><a class="card" href="#compare" style="text-decoration:none"><h3>Parallel futures</h3><p class="m">Compare alternatives side by side.</p></a><a class="card" href="#play" style="text-decoration:none"><h3>Stakeholder lens &amp; time machine</h3><p class="m">Dim everything except who and when you care about.</p></a><a class="card" href="#impact" style="text-decoration:none"><h3>Impact explorer</h3><p class="m">Transparent, illustrative scoring across five dimensions.</p></a></div></div>
+<div class="sec card"><h2>Why consequences matter</h2><p class="m">Most decisions are judged by their first effect. The costly surprises usually sit two or three links down the chain, and fall on people who weren’t in the room. RIPPLE is a thinking tool: every outcome shown is a hypothetical possibility, never a verified forecast.</p><a class="btn p" href="#play">Start exploring</a></div></section>
+
+<section class="v" id="v-play"><div class="pg"><div class="card side" id="lp"></div>
+<div class="gw"><div class="tb" id="tb"></div><svg id="svg"><g id="vp"></g></svg><div class="lg"><span><i style="background:#4f8cff"></i>Original</span><span><i style="background:#a56bff"></i>Alternative</span><span><i style="background:#34d399"></i>Positive</span><span><i style="background:#f87171"></i>Negative</span><span><i style="background:#8d97c7"></i>Neutral</span><span>- - - high uncertainty</span></div></div>
+<div class="card side" id="pn"></div></div><div id="tl"></div><p class="warn">⚠ Hypothetical simulation: consequences are possibilities, not predictions.</p></section>
+
+<section class="v" id="v-compare"></section><section class="v" id="v-impact"></section>
+
+<section class="v" id="v-create"><div class="card ai" style="max-width:640px;margin:0 auto 14px"><h2>RIPPLE AI Assistant</h2><p><b>Have a situation? Just describe it.</b></p><p class="m">Tell us what’s happening in your own words. Gemini will understand your situation, structure your scenario and prepare it for exploration.</p><textarea id="aitx" maxlength="2000" placeholder="Example: Our university wants to introduce compulsory attendance using facial recognition, but some students are concerned about privacy and technical errors..."></textarea><label>Anything else we should know?</label><input id="aix" maxlength="800"><p><button class="btn p" id="aib">Generate with Gemini ✨</button></p><div id="aio"></div><p class="m" style="font-size:12px">Fields below are filled in for you to edit. Nothing is created until you press “Create scenario”. If you change the initial decision, the graph is rebuilt by the local rule engine instead of Gemini.</p></div><div class="card" style="max-width:640px;margin:auto"><h2>Create your own scenario</h2><label>Title</label><input id="c1"><label>Description</label><textarea id="c2"></textarea><label>Initial decision</label><input id="c3" placeholder="e.g. Our club starts charging membership fees"><label>Category</label><select id="c4"><option>Education</option><option>Technology</option><option>Environment</option><option>Healthcare</option><option>Business</option><option>Finance</option><option>Society</option><option>Transportation</option><option>Infrastructure</option><option>Other</option></select><label>Stakeholders (comma separated)</label><input id="c5" placeholder="Members, Committee, Sponsors"><label>Expected time horizon</label><select id="c6"><option value="0">Immediate (0–7 days)</option><option value="1">Short term (1–3 months)</option><option value="2">Medium term (3–12 months)</option><option value="3">Long term (1–5 years)</option></select><label>Important constraints</label><textarea id="c7"></textarea><p class="warn">Generates an explicitly labelled exploratory template (rule-based). Edit, add and connect nodes in the Playground.</p><button class="btn p" id="cb">Create scenario</button></div></section>
+
+<section class="v" id="v-report"></section></main>
+<div id="md"><div class="card"><h3>Welcome to RIPPLE</h3><ol class="m"><li>Click a node to inspect, edit and annotate it.</li><li>Press <b>＋</b> on a node to expand its consequences.</li><li>Drag to pan, scroll to zoom, <b>Fit</b> to recentre.</li><li>Filter by stakeholder or time horizon to dim the rest.</li><li>Switch futures (A/B/C), then see them in <b>Parallel futures</b>.</li></ol><button class="btn p" id="mc">Got it</button></div></div><button class="btn p" id="ab">✨ Ask RIPPLE AI</button><div id="cp" class="card ai"><div class="row"><b style="flex:1">RIPPLE AI <span class="m" style="font-weight:400">(knows your active scenario)</span></b><button class="btn" id="cc">Clear</button></div><div id="cm"></div><div class="row"><input id="cq" maxlength="500" placeholder="Ask about this scenario…"><button class="btn" id="cs2">Send</button></div></div><div id="pp" class="card"></div><div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),H=(e,h)=>{e.innerHTML=h},esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),cut=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s;
+const TN=['0–7 days','1–3 months','3–12 months','1–5 years'],CN={f:'Financial',s:'Social',e:'Environmental',o:'Operational',c:'Community'},UN=['','Low','Medium','High'];
+const P=s=>s.trim().split('\n').map(l=>{const a=l.split('|');return{id:a[0],p:a[1],t:a[2],d:a[3],k:a[4],h:+a[5],c:a[6],i:+a[7],u:+a[8]}});
+const S=(id,n,d,fs)=>({id,n,d,f:fs.map(([fn,fd,rows])=>({n:fn,nodes:[{id:'r',p:null,t:fn,d:fd,k:'All',h:0,c:'o',i:0,u:1},...P(rows)]}))});
+let SC=[
+S('fest','The Cancelled Festival','A college decides whether to cancel, move or reschedule its annual cultural festival.',[
+['Cancel it','The college cancels the annual cultural festival.',`a|r|Ticket refunds|Refund requests flood the finance desk|Students|0|f|-1|1
+b|r|Venue cancelled|Deposit may be partly forfeited|Administration|0|f|-1|1
+c|r|Vendors notified|Stalls lose booked income|Vendors|0|f|-2|1
+d|r|Student disappointment|Months of preparation feel wasted|Students|1|c|-2|1
+e|c|Vendor distrust|Fewer vendors bid next year|Vendors|2|f|-1|2
+f|d|Committee disputes|Blame over who decided|Organizers|1|s|-1|2
+g|d|Alternative mini-events|Departments host small gatherings|Students|2|c|1|2
+h|f|Sponsors pull back|Sponsors doubt the event’s reliability|Sponsors|3|f|-2|3
+i|g|New event model|Modular events become the norm|Administration|3|o|2|3
+j|e|Off-campus markets|Vendors pivot to city markets|Vendors|3|f|1|3`],
+['Reschedule it','The festival moves to a later date.',`a|r|Venue rebooked|New date found with a rebooking fee|Administration|0|f|-1|1
+b|r|Sponsors hold|Sponsors keep funds if the date is fixed|Sponsors|0|f|1|2
+c|r|Tickets stay valid|Few refunds needed|Students|0|f|1|1
+d|a|Exam clash risk|New date overlaps assessments|Students|1|o|-1|2
+e|b|Stronger sponsor pitch|Delay used to add features|Sponsors|2|f|1|3
+f|d|Lower turnout|Some students unavailable|Organizers|2|s|-1|2
+g|e|Resilient planning habit|Backup dates built into planning|Administration|3|o|2|3`],
+['Move it online','The festival becomes a virtual event.',`a|r|Platform costs|Streaming and moderation tools needed|Administration|0|f|-1|1
+b|r|Vendors sidelined|Physical stalls have no role|Vendors|0|f|-2|1
+c|r|Wider audience|Alumni and outsiders can join|Students|1|c|1|2
+d|a|Tech failures|Bandwidth glitches frustrate viewers|Organizers|1|o|-1|2
+e|c|Digital sponsorship|Sponsors test online ads|Sponsors|2|f|1|3
+f|c|Weaker campus bonding|Less in-person connection|Students|2|c|-1|3
+g|e|Hybrid festival model|Online plus on-ground becomes standard|Administration|3|o|2|3`]]),
+S('four','The Four-Day Work Week','A company weighs shorter weeks without pay cuts.',[
+['Adopt 4-day week','Five days become four, salaries unchanged.',`a|r|Morale jump|Employees welcome the extra day|Employees|0|c|2|1
+b|r|Coverage gaps|Customer queries arrive on off-days|Customers|0|o|-1|1
+c|r|Workload compression|Same tasks in fewer hours|Management|1|o|-1|2
+d|a|Lower attrition|Fewer resignations|HR|2|f|2|2
+e|b|Rota-based support|Staggered days restore coverage|Customers|2|o|1|2
+f|c|Burnout risk|Intense days cause fatigue|Employees|2|s|-1|3
+g|d|Easier hiring|Employer brand strengthens|HR|3|f|2|3
+h|f|Productivity plateau|Gains fade if processes are unchanged|Investors|3|f|-1|3`],
+['Pilot for 3 months','Selected teams trial the four-day week.',`a|r|Selective teams|Only some teams join|Management|0|o|0|1
+b|r|Perceived unfairness|Excluded teams feel left out|Employees|1|s|-1|2
+c|a|Measured data|Output tracked against a baseline|Investors|1|f|1|1
+d|c|Evidence-based decision|Rollout decided from results|Management|2|o|2|2
+e|b|Cross-team tension|Rivalry between pilot and others|HR|2|s|-1|3
+f|d|Tailored policy|Schedules differ by function|HR|3|o|1|3`]]),
+S('plas','The Plastic Ban','A city restricts single-use plastic bags.',[
+['Immediate ban','Single-use plastic bags are banned at once.',`a|r|Shoppers forget bags|Checkout friction and complaints|Consumers|0|s|-1|1
+b|r|Retailer cost rise|Paper bags cost more|Retailers|0|f|-2|1
+c|r|Reusable bag demand|Cloth bag sales jump|Manufacturers|1|f|2|1
+d|a|Habit formation|Carrying bags becomes routine|Consumers|2|s|1|2
+e|b|Price pass-through|Retailers add a small charge|Retailers|2|f|-1|2
+f|r|Litter drop|Fewer bags in drains|Environment|2|e|2|2
+g|c|Reuse startups|Local fabric-reuse ventures|Manufacturers|3|f|2|3
+h|f|Material substitution|Heavier alternatives may carry their own footprint|Environment|3|e|-1|3`],
+['Phased ban + subsidy','Awareness first, then ban, with retailer support.',`a|r|Awareness drive|Public campaign runs first|Local government|0|c|1|1
+b|r|Retailer subsidy|Cost support for small shops|Retailers|0|f|1|1
+c|a|Smoother adoption|Fewer complaints|Consumers|1|s|1|2
+d|b|Budget strain|Subsidy draws on city funds|Local government|2|f|-1|2
+e|c|Slower impact|Litter reduction takes longer|Environment|2|e|-1|2
+f|d|Subsidy review|Funding tapered using evidence|Local government|3|o|1|3`]]),
+S('ai','The AI Classroom','A university gives every student an AI learning assistant.',[
+['Open access','Every student gets unrestricted AI assistants.',`a|r|Instant tutoring|Help available at any hour|Students|0|s|2|1
+b|r|Copied assignments|Submissions look alike|Teachers|0|o|-2|1
+c|r|Teacher workload shift|Less doubt-clearing, more checking|Teachers|1|o|0|2
+d|a|Shallower study habits|Reliance reduces effort|Students|2|s|-1|3
+e|b|Integrity policies|Disclosure rules introduced|Administrators|1|o|1|2
+f|b|Access inequality|Weak devices limit benefit|Students|2|s|-1|2
+g|e|Oral and in-class exams|Assessment shifts to reasoning|Teachers|3|o|1|3
+h|d|Employer skill gap|Strong tool use, weaker basics|Employers|3|f|-1|3`],
+['Guided access','AI access comes with training and redesigned tasks.',`a|r|AI literacy module|Students learn appropriate use|Students|0|s|1|1
+b|r|Assignment redesign|Tasks require reflection|Teachers|1|o|0|2
+c|a|Better critical use|Students verify outputs|Students|2|s|2|2
+d|b|Extra teacher effort|Redesign takes time|Teachers|1|o|-1|2
+e|c|Employer confidence|Graduates show responsible use|Employers|3|f|2|3
+f|d|Training funding|Time and support must be paid for|Administrators|2|f|-1|2`]]),
+S('bus','Free Public Transport','A city experiments with fare-free transit.',[
+['Fully free','No fares for anyone.',`a|r|Ridership surge|Crowded buses and trains|Commuters|0|o|0|1
+b|r|Fare revenue lost|A budget hole opens|Government|0|f|-2|1
+c|a|Overcrowding|Comfort and safety dip|Commuters|1|s|-1|2
+d|a|Fewer car trips|Some drivers switch|Environment|2|e|2|3
+e|b|Taxpayer debate|Who funds the service?|Taxpayers|1|s|-1|2
+f|c|Service upgrades|Routes and frequency added|Transport workers|2|o|1|2
+g|d|Shop footfall|Easier access to markets|Businesses|3|f|1|3
+h|e|Maintenance backlog|Revenue gap delays upkeep|Transport workers|3|o|-2|3`],
+['Free off-peak only','Fares waived outside rush hours.',`a|r|Peak unchanged|Commuters still pay at peak|Commuters|0|f|0|1
+b|r|Off-peak growth|Seniors and shoppers ride more|Businesses|1|f|1|2
+c|a|Smaller revenue loss|Budget impact manageable|Government|1|f|1|1
+d|b|Spread demand|Peak crowding eases|Commuters|2|o|1|3
+e|d|Cleaner midday air|Modest emission gains|Environment|3|e|1|3
+f|c|Pricing complexity|Fare rules confuse riders|Transport workers|2|o|-1|2`]]),
+S('phone','The Campus Phone Ban','A college restricts smartphones during academic hours.',[
+['Strict ban','Phones are prohibited during class hours.',`a|r|Student pushback|Complaints about autonomy|Students|0|s|-1|1
+b|r|Parents worried|No direct emergency contact|Parents|0|s|-1|1
+c|r|More attention|Fewer distractions in lectures|Faculty|1|o|2|2
+d|a|Hidden phone use|Enforcement becomes a game|Faculty|1|o|-1|2
+e|b|Emergency desk|Office relays urgent calls|Administration|1|o|1|1
+f|c|Better engagement|Class discussion grows|Students|2|s|1|3
+g|d|Enforcement fatigue|Rules relax unevenly|Administration|3|o|-1|3
+h|f|Offline study habits|Students rediscover notes and libraries|Students|3|s|2|3`],
+['Phone lockers','Phones are stored in pouches during class.',`a|r|Locker setup cost|Pouches or lockers purchased|Administration|0|f|-1|1
+b|r|Emergency access kept|Phones retrievable at breaks|Parents|0|s|1|1
+c|a|Lower evasion|Physical storage cuts cheating|Faculty|1|o|1|2
+d|b|Student acceptance|Less resentment than a hard ban|Students|2|s|1|2
+e|c|Sustained focus|Attention gains persist|Faculty|3|o|1|3
+f|d|Lost-item disputes|Locker mix-ups cause arguments|Administration|2|o|-1|2`]])];
+const DEF=JSON.stringify(SC);
+try{const s=JSON.parse(localStorage.getItem('rp.v1'));if(Array.isArray(s)&&s.length>=6)SC=s}catch(e){}
+const save=()=>{try{localStorage.setItem('rp.v1',JSON.stringify(SC))}catch(e){}};
+let st={s:0,f:0,sel:null,col:new Set(),stk:new Set(),tm:-1,vx:30,vy:30,z:1,undo:[],redo:[]},bb={},inner='',HI=[];
+try{HI=JSON.parse(localStorage.getItem('rp.h'))||[]}catch(e){}
+const cur=()=>SC[st.s].f[st.f],sel=()=>cur().nodes.find(n=>n.id===st.sel),kids=(i)=>cur().nodes.filter(n=>n.p===i);
+const stks=()=>[...new Set(SC[st.s].f.flatMap(f=>f.nodes.map(n=>n.k)))].filter(k=>k!=='All').sort();
+const toast=(m,ms=2600)=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',ms)};
+const col=n=>n.id==='r'?(st.f?'#a56bff':'#4f8cff'):n.alt?'#a56bff':n.i>0?'#34d399':n.i<0?'#f87171':'#8d97c7';
+const mt=n=>n.id==='r'||((!st.stk.size||st.stk.has(n.k))&&(st.tm<0||n.h===st.tm));
+function initCol(){const N=cur().nodes;st.col=new Set(N.filter(n=>n.p&&N.some(k=>k.p===n.id)).map(n=>n.id))}
+function snap(){st.undo.push(JSON.stringify([cur().nodes,[...st.col]]));if(st.undo.length>50)st.undo.shift();st.redo=[]}
+function restore(j){const[a,c]=JSON.parse(j);cur().nodes=a;st.col=new Set(c);if(!sel())st.sel=null}
+const now=()=>JSON.stringify([cur().nodes,[...st.col]]);
+function undo(){if(!st.undo.length)return toast('Nothing to undo');st.redo.push(now());restore(st.undo.pop());edited()}
+function redo(){if(!st.redo.length)return toast('Nothing to redo');st.undo.push(now());restore(st.redo.pop());edited()}
+function edited(){save();draw();panel();tl();leftP()}
+function lay(){const N=cur().nodes,pos={},vis=[];let row=0;(function w(n,d){vis.push(n);const ks=st.col.has(n.id)?[]:N.filter(x=>x.p===n.id);if(!ks.length)pos[n.id]={x:d*230,y:row++*84};else{ks.forEach(k=>w(k,d+1));pos[n.id]={x:d*230,y:(pos[ks[0].id].y+pos[ks[ks.length-1].id].y)/2}}})(N[0],0);return{pos,vis}}
+function draw(){const{pos,vis}=lay(),N=cur().nodes,path=new Set();for(let n=sel();n;n=N.find(x=>x.id===n.p))path.add(n.id);
+let e='',g='',x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+vis.forEach(n=>{const q=pos[n.id];x0=Math.min(x0,q.x);y0=Math.min(y0,q.y);x1=Math.max(x1,q.x+180);y1=Math.max(y1,q.y+56);
+if(n.p){const a=pos[n.p],on=path.has(n.id);e+=`<path d="M${a.x+170} ${a.y+28}C${a.x+200} ${a.y+28} ${q.x-30} ${q.y+28} ${q.x} ${q.y+28}" fill="none" stroke="${on?'#7aa7ff':'#34407a'}" stroke-width="${on?3:1.5}" opacity="${mt(n)?1:.2}"/>`}
+const c=col(n),k=N.some(z=>z.p===n.id)||(!n.alt&&n.id!=='r'&&dep(n)<4),on=path.has(n.id),sl=n.id===st.sel,F='font-family="system-ui,sans-serif"';
+g+=`<g data-n="${n.id}" transform="translate(${q.x} ${q.y})" opacity="${mt(n)?1:.2}" style="cursor:pointer"><title>${esc(n.t)}</title><rect width="170" height="56" rx="12" fill="${sl?'#1d2a63':'#111836'}" stroke="${c}" stroke-width="${on?3:1.5}" ${n.u==3?'stroke-dasharray="5 3"':''}/><text x="12" y="23" fill="#e8ecff" font-size="13" font-weight="600" ${F}>${esc(cut(n.t,20))}</text><text x="12" y="42" fill="#8d97c7" font-size="10.5" ${F}>${esc(n.id==='r'?'Decision':cut(n.k+' · '+TN[n.h],27))}</text>${n.bm?`<text x="146" y="46" fill="#fbbf24" font-size="13" ${F}>★</text>`:''}<circle cx="157" cy="14" r="4" fill="${c}"/>${k?`<g data-t="${n.id}"><title>Local rule-based expand / collapse (not AI)</title><circle cx="170" cy="28" r="10" fill="#0b1230" stroke="${c}"/><text x="170" y="33" text-anchor="middle" fill="#e8ecff" font-size="14" ${F}>${st.col.has(n.id)||!N.some(z=>z.p===n.id)?'+':'−'}</text></g>`:''}<g data-x="${n.id}"><title>Expand with Gemini AI</title><circle cx="85" cy="56" r="9" fill="#2a1a6b" stroke="#a56bff"/><text x="85" y="60" text-anchor="middle" font-size="10" fill="#fff" ${F}>✨</text></g>${n.src?`<text x="12" y="71" fill="#8d97c7" font-size="9" ${F}>${n.src=='ai'?'✨ Gemini':'rule-based'}</text>`:''}</g>`});
+bb={x0,y0,x1,y1};inner=e+g;$('#vp').innerHTML=inner;vpT()}
+const vpT=()=>$('#vp').setAttribute('transform',`translate(${st.vx} ${st.vy}) scale(${st.z})`);
+function fit(){const s=$('#svg'),w=s.clientWidth,h=s.clientHeight;if(!w||!bb.x1)return;const bw=bb.x1-bb.x0,bh=bb.y1-bb.y0;st.z=Math.min(w/(bw+80),h/(bh+110),1.1);st.vx=(w-bw*st.z)/2-bb.x0*st.z;st.vy=(h-bh*st.z)/2-bb.y0*st.z+20;vpT()}
+function ctr(id){const q=lay().pos[id],s=$('#svg');if(!q)return;st.vx=s.clientWidth/2-(q.x+85)*st.z;st.vy=s.clientHeight/2-(q.y+28)*st.z;vpT()}
+function zoom(f){const s=$('#svg'),mx=s.clientWidth/2,my=s.clientHeight/2,z=Math.min(2.5,Math.max(.25,st.z*f));st.vx=mx-(mx-st.vx)*z/st.z;st.vy=my-(my-st.vy)*z/st.z;st.z=z;vpT()}
+const svg=$('#svg');let dr=null,moved=false;
+svg.addEventListener('pointerdown',e=>{dr={x:e.clientX,y:e.clientY,vx:st.vx,vy:st.vy};moved=false});
+addEventListener('pointermove',e=>{if(!dr)return;const dx=e.clientX-dr.x,dy=e.clientY-dr.y;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;if(moved){st.vx=dr.vx+dx;st.vy=dr.vy+dy;vpT()}});
+addEventListener('pointerup',()=>{dr=null;setTimeout(()=>moved=false,0)});
+svg.addEventListener('wheel',e=>{e.preventDefault();const r=svg.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,z=Math.min(2.5,Math.max(.25,st.z*(e.deltaY<0?1.12:.89)));st.vx=mx-(mx-st.vx)*z/st.z;st.vy=my-(my-st.vy)*z/st.z;st.z=z;vpT()},{passive:false});
+svg.addEventListener('click',e=>{if(moved)return;const xb=e.target.closest('[data-x]');if(xb){st.sel=xb.dataset.x;draw();panel();aiAct('expand');return}const t=e.target.closest('[data-t]');if(t){const i=t.dataset.t;if(!kids(i).length){expand(i);return}st.col.has(i)?st.col.delete(i):st.col.add(i);draw();return}const n=e.target.closest('[data-n]');if(n){st.sel=n.dataset.n;draw();panel()}});
+const TB=[['＋','zin','Zoom in'],['－','zout','Zoom out'],['Fit','fit','Fit to screen'],['Expand all','xa','Expand all'],['Collapse','ca','Collapse all'],['Undo','un',''],['Redo','re',''],['✦ Surprise','sur','Reveal a less obvious consequence'],['Reset','rs','Reset graph'],['▶ Present','pres','Guided presentation'],['PNG','png','Export PNG'],['JSON','json','Export JSON']];
+H($('#tb'),TB.map(b=>`<button class="btn" data-b="${b[1]}" title="${b[2]}">${b[0]}</button>`).join(''));
+$('#tb').onclick=e=>{const b=e.target.dataset.b;if(!b)return;const N=cur().nodes;
+({zin:()=>zoom(1.25),zout:()=>zoom(.8),fit,xa:()=>{st.col.clear();draw();fit()},ca:()=>{initCol();draw();fit()},un:undo,re:redo,sur,rs:reset,pres:present,png:expPNG,json:()=>dl(SC[st.s].n+'.json',JSON.stringify(SC[st.s],null,2),'application/json')})[b]()};
+function sur(){const N=cur().nodes,c=N.filter(n=>n.u==3&&n.id!==st.sel);if(!c.length)return;const n=c[Math.floor(Math.random()*c.length)];for(let a=N.find(x=>x.id===n.p);a;a=N.find(x=>x.id===a.p))st.col.delete(a.id);st.sel=n.id;draw();ctr(n.id);panel();toast('✦ Surprise: a high-uncertainty consequence — '+n.t,3500)}
+function reset(){const sc=SC[st.s],d=JSON.parse(DEF).find(x=>x.id===sc.id);if(d&&d.f[st.f])sc.f[st.f]=d.f[st.f];st.sel=null;st.stk.clear();st.tm=-1;st.undo=[];st.redo=[];initCol();save();all();fit();toast('Graph reset')}
+function dl(name,data,type){const u=data instanceof Blob?URL.createObjectURL(data):URL.createObjectURL(new Blob([data],{type}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();toast('Export started: '+name)}
+function expPNG(){const w=bb.x1-bb.x0+60,h=bb.y1-bb.y0+60,x=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${bb.x0-30} ${bb.y0-30} ${w} ${h}" width="${w*2}" height="${h*2}"><rect x="${bb.x0-30}" y="${bb.y0-30}" width="${w}" height="${h}" fill="#0a1029"/>${inner}</svg>`,im=new Image();
+im.onload=()=>{const c=document.createElement('canvas');c.width=w*2;c.height=h*2;c.getContext('2d').drawImage(im,0,0);c.toBlob(b=>dl('ripple-graph.png',b),'image/png')};im.onerror=()=>toast('PNG export failed in this browser');im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(x)}
+function leftP(){const sc=SC[st.s],bm=cur().nodes.filter(n=>n.bm);
+H($('#lp'),`<label>Scenario</label><select id="ssel">${SC.map((s,i)=>`<option value="${i}" ${i==st.s?'selected':''}>${esc(s.n)}</option>`).join('')}</select><p class="m">${esc(sc.d)}</p><label>Futures — what if?</label><div class="tabs">${sc.f.map((f,i)=>`<button class="chip ${i?'alt':''} ${i==st.f?'on':''}" data-fu="${i}">${'ABC'[i]}: ${esc(f.n)}</button>`).join('')}</div>${sc.f.length<3?`<div class="row"><input id="nf" placeholder="Your own what-if…"><button class="btn" id="addf">Branch</button></div><p class="m" style="font-size:12px">Copies the current future into an editable alternative.</p>`:''}<label>Stakeholders</label><div class="tabs">${stks().map(k=>`<button class="chip ${st.stk.has(k)?'on':''}" data-sk="${esc(k)}">${esc(k)}</button>`).join('')}</div><label>Bookmarks</label>${bm.map(n=>`<div><a href="#" data-bm="${n.id}">★ ${esc(n.t)}</a></div>`).join('')||'<span class="m">None yet</span>'}<label>Recent</label>${HI.map(h=>`<div class="m">${esc(h)}</div>`).join('')||'<span class="m">—</span>'}${sc.custom?'<p><button class="btn" id="dels">Delete scenario</button></p>':''}`)}
+$('#lp').addEventListener('click',e=>{const t=e.target,c=x=>t.closest(x);let d;
+if(d=c('[data-fu]')){st.f=+d.dataset.fu;rs0()}
+else if(d=c('[data-sk]')){const k=d.dataset.sk;st.stk.has(k)?st.stk.delete(k):st.stk.add(k);leftP();draw()}
+else if(d=c('[data-bm]')){e.preventDefault();const n=d.dataset.bm,N=cur().nodes;for(let a=N.find(x=>x.id===n);a;a=N.find(x=>x.id===a.p))st.col.delete(a.id);st.sel=n;draw();ctr(n);panel()}
+else if(t.id=='addf'){const sc=SC[st.s],o=cur(),nm=$('#nf').value.trim()||'My what-if',n=JSON.parse(JSON.stringify(o.nodes));n[0].t=nm;n[0].d='Branched from “'+o.n+'” — edit this future freely.';sc.f.push({n:nm,nodes:n});st.f=sc.f.length-1;save();rs0();toast('New future created')}
+else if(t.id=='dels'){SC.splice(st.s,1);st.s=0;st.f=0;save();rs0()}});
+$('#lp').addEventListener('change',e=>{if(e.target.id=='ssel'){openS(+e.target.value)}});
+function rs0(){st.sel=null;st.undo=[];st.redo=[];initCol();all();fit()}
+function all(){leftP();draw();panel();tl()}
+function openS(si,fi=0){st.s=si;st.f=fi;st.stk.clear();st.tm=-1;const n=SC[si].n;HI=[n,...HI.filter(x=>x!==n)].slice(0,5);try{localStorage.setItem('rp.h',JSON.stringify(HI))}catch(e){}rs0()}
+function tl(){const a=cur().nodes.slice(1);H($('#tl'),`<button class="chip ${st.tm<0?'on':''}" data-tm="-1">All times</button>`+TN.map((t,i)=>{const c=a.filter(x=>x.h==i).length;return`<button class="chip ${st.tm==i?'on':''}" data-tm="${i}"><b>${['Immediate','Short','Medium','Long'][i]}</b> ${t}<span class="bar" style="width:${c*12}px"></span>${c}</button>`}).join('')+'<span class="m" style="font-size:12px">Assumed, illustrative timelines — not evidence-based.</span>')}
+$('#tl').onclick=e=>{const b=e.target.closest('[data-tm]');if(!b)return;st.tm=+b.dataset.tm;tl();draw()};
+function panel(){const N=cur().nodes,n=sel(),el=$('#pn');
+if(!n)return H(el,`<h3>Select a node</h3><p class="m">Click a consequence to inspect, edit and annotate it. Press ＋ on a node to reveal what it could trigger.</p><p class="m">Stakeholder and time filters dim everything else.</p><p class="warn">Outcomes are hypothetical possibilities, not forecasts.</p>`);
+const ds=new Set();(function w(i){N.filter(x=>x.p===i).forEach(k=>{ds.add(k.id);w(k.id)})})(n.id);
+const o=(arr,v)=>arr.map(([a,b])=>`<option value="${a}" ${String(a)===String(v)?'selected':''}>${b}</option>`).join(''),r=n.id==='r';
+H(el,`<h3>${esc(n.t)}</h3><span class="chip on" style="border-color:${col(n)}">${r?'Decision':CN[n.c]}</span><span class="chip">${esc(n.k)}</span>${r?'':`<span class="chip">${TN[n.h]}</span><span class="chip">Uncertainty: ${UN[n.u]}</span>`}<p class="m">${esc(n.d)}</p>
+<label>Title</label><input data-f="t" value="${esc(n.t)}"><label>Description</label><textarea data-f="d">${esc(n.d)}</textarea><label>Stakeholder</label><input data-f="k" list="dl" value="${esc(n.k)}"><datalist id="dl">${stks().map(k=>`<option value="${esc(k)}">`).join('')}</datalist>
+<label>Category</label><select data-f="c">${o(Object.entries(CN),n.c)}</select><label>Time horizon</label><select data-f="h">${o(TN.map((t,i)=>[i,t]),n.h)}</select><label>Impact</label><select data-f="i">${o([[-2,'Strongly negative'],[-1,'Negative'],[0,'Neutral'],[1,'Positive'],[2,'Strongly positive']],n.i)}</select><label>Uncertainty</label><select data-f="u">${o([[1,'Low'],[2,'Medium'],[3,'High']],n.u)}</select>
+${r?'':`<label>Caused by (connection)</label><select data-f="p">${N.filter(x=>x.id!==n.id&&!ds.has(x.id)).map(x=>`<option value="${x.id}" ${x.id===n.p?'selected':''}>${esc(x.t)}</option>`).join('')}</select>`}
+${aiBox(n)}<label>My notes</label><textarea data-f="note">${esc(n.note||'')}</textarea>
+<p class="row" style="flex-wrap:wrap"><button class="btn" data-a="add">＋ Branch</button><button class="btn" data-a="alt">Other ways it could go</button><button class="btn" data-a="bm">${n.bm?'★ Bookmarked':'☆ Bookmark'}</button>${r?'':'<button class="btn" data-a="del">Delete</button>'}</p>`)}
+$('#pn').addEventListener('change',e=>{const f=e.target.dataset.f,n=sel();if(!f||!n)return;snap();n[f]=['h','i','u'].includes(f)?+e.target.value:e.target.value;if(f=='p')st.col.delete(n.p);edited()});
+$('#pn').addEventListener('click',e=>{const a=e.target.dataset.a,n=sel();if(!a||!n)return;const N=cur().nodes,id='n'+Date.now().toString(36);snap();
+if(a=='add'){N.push({id,p:n.id,t:'New consequence',d:'Describe what could follow.',k:n.k==='All'?'Everyone':n.k,h:Math.min(3,n.h+1),c:n.c,i:0,u:2});st.col.delete(n.id);st.sel=id}
+else if(a=='alt'){const g=n.i<0;N.push({id,p:n.id,alt:1,t:cut((g?'Mitigation: ':'Risk to: ')+n.t,34),d:g?'A response (communication, compensation or redesign) could soften this.':'This benefit could erode if behaviour or conditions change.',k:n.k,h:Math.min(3,n.h+1),c:n.c,i:g?1:-1,u:3});st.col.delete(n.id);st.sel=id;toast('Alternative path added (rule-based, exploratory)')}
+else if(a=='bm')n.bm=!n.bm;
+else if(a=='del'){const ds=new Set([n.id]);let ch=1;while(ch){ch=0;N.forEach(x=>{if(!ds.has(x.id)&&ds.has(x.p)){ds.add(x.id);ch=1}})}cur().nodes=N.filter(x=>!ds.has(x.id));st.sel=n.p}
+edited();if(st.sel)ctr(st.sel)});
+const M=f=>{const a=f.nodes.slice(1);return{n:a.length,p:a.filter(x=>x.i>0).length,g:a.filter(x=>x.i<0).length,s:new Set(a.map(x=>x.k)).size,u:a.filter(x=>x.u==3).length,im:a.filter(x=>x.h==0).length,a}};
+const bar=(l,v,mx,c)=>`<div class="br"><span>${esc(l)}</span><i><b style="width:${mx?Math.abs(v)/mx*100:0}%;background:${c}"></b></i><em>${v}</em></div>`;
+const FC=['#4f8cff','#a56bff','#d58bff'];
+function cmp(){const sc=SC[st.s],ms=sc.f.map(M),mets=[['n','Possible consequences'],['s','Stakeholder groups affected'],['p','Potentially positive'],['g','Potentially negative'],['im','Immediate changes (0–7d)'],['u','High-uncertainty items']];
+H($('#v-compare'),`<h2>Parallel futures</h2><p><button class="btn p" id="gaf">✨ Generate Alternative Futures with Gemini</button></p><p class="m">${esc(sc.n)} — <select id="cs" style="width:auto">${SC.map((s,i)=>`<option value="${i}" ${i==st.s?'selected':''}>${esc(s.n)}</option>`).join('')}</select></p><div class="grid">${sc.f.map((f,i)=>`<div class="card"><h3 style="color:${FC[i]}">Future ${'ABC'[i]}: ${esc(f.n)}</h3><p class="m">${esc(f.nodes[0].d)}</p><button class="btn" data-o="${i}">Open in playground</button></div>`).join('')}</div>
+<div class="card" style="margin-top:14px"><h3>Side-by-side metrics</h3>${mets.map(([k,l])=>{const mx=Math.max(...ms.map(m=>m[k]));return`<p class="m" style="margin-bottom:0">${l}</p>`+ms.map((m,i)=>bar('Future '+'ABC'[i],m[k],mx,FC[i])).join('')}).join('')}</div>
+<div class="card" style="margin-top:14px;overflow-x:auto"><h3>Branching timeline</h3>${sc.f.map((f,i)=>`<p style="color:${FC[i]};margin-bottom:2px"><b>Future ${'ABC'[i]}: ${esc(f.n)}</b></p><div style="display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:6px">${TN.map((t,h)=>`<div><span class="m" style="font-size:12px">${t}</span><br>${ms[i].a.filter(x=>x.h==h).map(x=>`<span class="dot" title="${esc(x.t+' — '+x.k)}" style="background:${col(x)}"></span>`).join('')||'<span class="m">—</span>'}</div>`).join('')}</div>`).join('')}</div>
+<p class="warn">This is an exploration tool: counts show breadth, not which choice is “best”. No winner is declared without criteria you define.</p>`)}
+$('#v-compare').addEventListener('click',e=>{const o=e.target.dataset.o;if(o!=null){st.f=+o;rs0();go('play')}});
+$('#v-compare').addEventListener('change',e=>{if(e.target.id=='cs'){openS(+e.target.value);cmp()}});
+function dims(f){const d={f:0,s:0,e:0,o:0,c:0};f.nodes.slice(1).forEach(n=>d[n.c]+=n.i);return d}
+function imp(){const f=cur(),m=M(f),d=dims(f),a=m.a,cnt=(fn,keys)=>keys.map(k=>[k,a.filter(x=>fn(x)===k).length]);
+const grp=(t,en,c='#4f8cff')=>{const mx=Math.max(1,...en.map(e=>e[1]));return`<div class="card"><h3>${t}</h3>${en.map(e=>bar(e[0],e[1],mx,c)).join('')}</div>`},dm=Math.max(1,...Object.values(d).map(Math.abs));
+H($('#v-impact'),`<h2>Impact explorer</h2><p><button class="btn p" id="aim">✨ Ask Gemini to explain this impact</button></p><div id="aiout" class="card ai" style="display:none;margin-bottom:12px"></div><p class="m">${esc(SC[st.s].n)} · Future ${'ABC'[st.f]}: ${esc(f.n)} — <select id="is" style="width:auto">${SC[st.s].f.map((x,i)=>`<option value="${i}" ${i==st.f?'selected':''}>${esc(x.n)}</option>`).join('')}</select></p>
+<div class="grid"><div class="card"><h3>Impact by dimension</h3>${Object.entries(d).map(([k,v])=>bar(CN[k],v,dm,v>=0?'#34d399':'#f87171')).join('')}<p class="m" style="font-size:12px">How it’s calculated: each consequence carries an illustrative impact (−2…+2). Its value is added to its category’s dimension. Scores are sums of these assumptions — not measured facts.</p></div>
+${grp('Impact distribution',[['Strongly negative',a.filter(x=>x.i==-2).length],['Negative',a.filter(x=>x.i==-1).length],['Neutral',a.filter(x=>x.i==0).length],['Positive',a.filter(x=>x.i==1).length],['Strongly positive',a.filter(x=>x.i==2).length]],'#8d97c7')}
+${grp('Stakeholder distribution',cnt(x=>x.k,[...new Set(a.map(x=>x.k))]),'#a56bff')}${grp('Consequence categories',cnt(x=>x.c,Object.keys(CN)).map(([k,v])=>[CN[k],v]))}${grp('Timeline distribution',cnt(x=>x.h,[0,1,2,3]).map(([k,v])=>[TN[k],v]))}${grp('Uncertainty distribution',cnt(x=>x.u,[1,2,3]).map(([k,v])=>[UN[k],v]),'#fb923c')}</div>`)}
+$('#v-impact').addEventListener('change',e=>{if(e.target.id=='is'){st.f=+e.target.value;initCol();imp()}});
+function rep(){const sc=SC[st.s],f=cur(),d=dims(f);
+H($('#v-report'),`<div class="row noprint" style="flex-wrap:wrap;margin-bottom:10px"><button class="btn p" id="pr">Export PDF (print → Save as PDF)</button><button class="btn" id="rp">Export graph PNG</button><button class="btn" id="rj">Export JSON</button><button class="btn p" id="arp">✨ AI report</button><button class="btn" id="pm">▶ Presentation mode</button></div><div id="rpai" class="card ai noprint" style="display:none;white-space:pre-wrap;margin-bottom:10px"></div>
+<div class="card rep"><h2>RIPPLE report — ${esc(sc.n)}</h2><p class="m">${esc(sc.d)} <i>Hypothetical simulation, not a forecast.</i></p>
+<h3>Original decision</h3><p>${esc(sc.f[0].nodes[0].d)}</p><h3>Alternative decisions</h3><ul>${sc.f.slice(1).map(x=>`<li><b>${esc(x.n)}</b> — ${esc(x.nodes[0].d)}</li>`).join('')||'<li>None</li>'}</ul>
+<h3>Future comparison</h3><table><tr><th>Future</th><th>Consequences</th><th>Stakeholders</th><th>Positive</th><th>Negative</th><th>High uncertainty</th></tr>${sc.f.map(x=>{const m=M(x);return`<tr><td>${esc(x.n)}</td><td>${m.n}</td><td>${m.s}</td><td>${m.p}</td><td>${m.g}</td><td>${m.u}</td></tr>`}).join('')}</table>
+<h3>Selected future: ${esc(f.n)} — timeline &amp; stakeholder impacts</h3>${TN.map((t,h)=>`<p><b>${t}</b> (assumed)</p><ul>${f.nodes.slice(1).filter(x=>x.h==h).map(x=>`<li>${esc(x.t)} <span class="m">(${esc(x.k)}; ${x.i>0?'+':''}${x.i}; uncertainty ${UN[x.u]})</span>: ${esc(x.d)}</li>`).join('')||'<li>—</li>'}</ul>`).join('')}
+<h3>Impact dimensions (illustrative sums)</h3><p>${Object.entries(d).map(([k,v])=>CN[k]+': '+(v>0?'+':'')+v).join(' · ')}</p>
+<h3>Key uncertainties</h3><ul>${f.nodes.filter(x=>x.u==3).map(x=>`<li>${esc(x.t)}</li>`).join('')||'<li>None flagged</li>'}</ul>
+<h3>Bookmarks &amp; notes</h3><ul>${f.nodes.filter(x=>x.bm||x.note).map(x=>`<li>${x.bm?'★ ':''}<b>${esc(x.t)}</b> ${esc(x.note||'')}</li>`).join('')||'<li>No notes yet</li>'}</ul></div>`)}
+$('#v-report').addEventListener('click',e=>{({pr:()=>print(),rp:expPNG,rj:()=>dl(SC[st.s].n+'.json',JSON.stringify(SC[st.s],null,2),'application/json')})[e.target.id]?.()});
+const DM={Policy:'Society',Personal:'Society'};
+const CH=`cashless|no cash|digital pay|upi|qr|card-only^Students without digital payment access cannot buy essentials~Every counter accepts only digital payment, so people without bank accounts, phones or cards are locked out~Students~s~-2~2~0^Difficulty reaching canteen and stationery services~Being unable to pay delays meals and course materials~Students~s~-1~2~1^Administration adds assisted payment accounts~Prepaid campus cards or help desks restore access~Administration~o~1~3~2
+cashless|no cash|digital pay|upi|qr|card-only^Small vendors absorb payment processing fees~Each digital sale carries a provider charge~Vendors~f~-2~1~0^Vendor profit margins shrink~Thin-margin stalls lose a slice of every sale~Vendors~f~-1~2~1^Vendors raise prices or change payment providers~They pass costs to buyers or negotiate lower fees~Vendors~f~0~3~2
+cashless|no cash|digital pay|upi|qr|card-only^Campus transactions depend on internet connectivity~One network or server fault stops every payment point~Administration~o~-1~1~0^Network outages interrupt purchases~Queues form and sales are lost during downtime~Vendors~o~-2~2~1^University adds offline payment backup~Offline-capable terminals or fallback tokens reduce the single point of failure~Administration~o~1~3~2
+cashless|no cash|digital pay|upi|qr|card-only^Digital payments create detailed transaction records~Every purchase is logged with time, place and amount~Students~s~-1~1~0^Questions emerge about data access and storage~People ask who can see spending history and for how long~Administration~s~-1~2~1^Stricter privacy and retention policy introduced~Rules limit access and set deletion periods~Administration~o~1~3~2
+cashless|no cash|digital pay|upi|qr|card-only^Faster checkout and less cash handling~Tapping or scanning replaces counting change~Vendors~o~1~1~0^Transactions become more convenient~Shorter queues at peak hours~Students~c~1~2~1^Payment reconciliation becomes more efficient~Digital records simplify end-of-day accounting~Vendors~f~1~3~2
+festival|cultural fest|college fest|concert^Ticket buyers request refunds~Cancelled paid entry creates repayment liabilities~Students~f~-1~1~0^Finance desk is strained by refund processing~Staff time and cash flow tighten~Administration~o~-1~2~1^Refund and insurance terms are reviewed~Future ticketing may add cancellation clauses~Administration~o~1~3~2
+festival|cultural fest|college fest|concert^Sponsors lose promised visibility~Branding commitments cannot be delivered~Sponsors~f~-2~1~0^Sponsors seek refunds or renegotiation~Contracts may be reopened~Sponsors~f~-1~2~1^Future sponsorship budgets shrink~Doubts about reliability affect later deals~Sponsors~f~-2~3~3
+festival|cultural fest|college fest|concert^Venue and equipment bookings are cancelled~Deposits may be forfeited~Administration~f~-1~1~0^Decorations and materials are left unused~Prepared stock has no immediate use~Organizers~o~-1~2~1^Leftover resources are reused in smaller events~Stock supports departmental gatherings~Organizers~o~1~3~2
+festival|cultural fest|college fest|concert^Vendors lose booked income~Stall fees and stock were bought in advance~Vendors~f~-2~1~0^Vendors hesitate to commit next year~Trust in organisers falls~Vendors~f~-1~2~2^Contracts add compensation clauses~Terms assign cancellation risk~Vendors~o~1~3~3
+festival|cultural fest|college fest|concert^Students lose a planned cultural outlet~Months of rehearsal lose their stage~Students~c~-2~1~0^Organizing committee disputes the decision~Blame and morale problems surface~Organizers~s~-1~2~1^Student participation shifts next year~It may drop, or surge toward alternative events~Students~c~0~3~3
+four-day|4-day|work week|workweek|work-week|shorter week^Same workload is compressed into fewer days~Fewer working hours demand tighter scheduling~Employees~o~-1~1~0^Meetings and tasks are reprioritised~Low-value meetings get cut~Management~o~1~2~1^Teams redesign workflows~Handoffs and automation improve~Management~o~1~3~2
+four-day|4-day|work week|workweek|work-week|shorter week^Output per hour may rise~Longer rest can sharpen focus~Employees~o~1~2~1^Productivity measures need rethinking~Hours stop being a proxy for results~Management~o~0~2~2^Productivity gains plateau~Early benefits fade unless processes adapt~Investors~f~-1~3~3
+four-day|4-day|work week|workweek|work-week|shorter week^Staffing rota gaps appear~Fewer overlapping days reduce coverage~HR~o~-1~1~0^Retention improves~Employees value the extra day and stay longer~HR~s~1~2~2^Turnover and hiring costs fall~Fewer replacements and training cycles~Investors~f~1~3~3
+four-day|4-day|work week|workweek|work-week|shorter week^Customers meet reduced availability~One fewer weekday of live support~Customers~o~-1~1~0^Response times slow on off days~Queues build until the next working day~Customers~o~-1~2~1^Staggered support shifts are introduced~A rota keeps five-day coverage~Management~o~1~3~2
+four-day|4-day|work week|workweek|work-week|shorter week^Operating costs shift~Utilities may fall while overtime or extra hires add expense~Management~f~0~2~1^Payroll cost per hour of work rises~Same pay for fewer hours~Investors~f~-1~2~2^Overheads partly offset the change~Reduced office use trims bills~Management~f~1~3~3
+phone|smartphone|mobile^Fewer in-class distractions~Notifications no longer interrupt lectures~Students~s~1~1~0^Concentration in class improves~Sustained focus on lectures~Faculty~o~1~2~1^Offline study habits strengthen~Notes and library use may rise~Students~s~1~3~3
+phone|smartphone|mobile^Emergency contact becomes slower~Parents cannot reach students directly~Parents~s~-2~1~0^Parents worry about safety~Anxiety grows when contact is unavailable~Parents~s~-1~2~1^Administration sets up an emergency relay~The front desk passes on urgent messages~Administration~o~1~3~2
+phone|smartphone|mobile^Peer and group communication is disrupted~Coordination chats are unavailable in class~Students~s~-1~1~0^Group project coordination slows~Messages wait until breaks~Students~o~-1~2~1^Communication concentrates in free periods~Students batch their messaging~Students~s~0~3~2
+phone|smartphone|mobile^Phone-based learning tools become unusable~Quizzes, apps and e-books cannot be opened~Faculty~o~-1~1~0^Faculty provide alternatives~Lab devices or printouts replace apps~Faculty~o~-1~2~1^Digital learning is redesigned~Institution-provided devices fill the gap~Administration~f~1~3~3
+phone|smartphone|mobile^Enforcement burden falls on faculty~Checking phones takes class time~Faculty~o~-1~1~1^Hidden phone use increases~Workarounds turn the rule into a game~Students~s~-1~2~2^Rules relax unevenly~Inconsistent enforcement erodes fairness~Administration~s~-1~3~3
+@Education^Teaching routines must change~Instructors adjust plans around the decision~Faculty~o~-1~2~0^Student learning habits shift~Study and attendance patterns adapt~Students~s~0~2~1^Assessment or policy is revised~The institution reviews outcomes~Administration~o~1~3~3
+@Technology^Adoption needs new skills and support~Users require training and a help channel~Users~o~-1~1~0^Data and security exposure change~New systems create new risks~IT team~o~-1~2~1^Integration costs and dependency grow~Switching later becomes harder~Management~f~-1~3~3
+@Environment^Resource use changes~Material and energy flows shift~Environment~e~1~2~0^Alternatives carry their own footprint~Substitutes move impacts elsewhere~Environment~e~-1~2~1^Local green businesses emerge~New suppliers serve the changed demand~Businesses~f~1~3~3
+@Healthcare^Patient access to care changes~Waiting times and availability shift~Patients~s~-1~1~0^Clinical workload is redistributed~Staff roles adjust~Clinicians~o~-1~2~1^Health outcomes diverge across groups~Effects differ by access~Patients~s~0~3~3
+@Business^Revenue and cost lines shift~Pricing or expenses change~Management~f~0~1~0^Customer behaviour responds~Buyers adjust or defect~Customers~c~0~2~1^Competitors react~Rivals copy or counter the move~Investors~f~-1~3~3
+@Finance^Cash-flow timing changes~Money moves earlier or later~Finance team~f~0~1~0^Reserves and borrowing are tested~Liquidity buffers matter~Management~f~-1~2~1^Long-run financial position shifts~Risk and returns rebalance~Investors~f~0~3~3
+@Society^Public reaction splits~Supporters and critics emerge~Community~s~0~1~0^Trust in decision-makers changes~Perceived fairness matters~Community~s~-1~2~1^Social norms gradually shift~New expectations form~Community~c~1~3~3
+@Transportation^Travel patterns change~Routes and timing shift~Commuters~o~0~1~0^Crowding moves elsewhere~Pressure appears on other routes~Commuters~o~-1~2~1^Local trade follows footfall~Businesses adapt to new flows~Businesses~f~1~3~3
+@Infrastructure^Capacity is stressed~Existing systems face new load~Operators~o~-1~1~0^Maintenance and upgrade needs rise~Spending is pulled forward~Government~f~-1~2~1^Long-term resilience changes~Redundancy improves or erodes~Community~o~1~3~3`.split('\n');
+const dep=n=>{let d=0;for(let a=n;a&&a.p;a=cur().nodes.find(x=>x.id===a.p))d++;return d};
+function gen(c){const tx=[c.t,c.d,c.dec,c.cat,c.ks.join(' '),c.con].join(' ').toLowerCase(),dm=DM[c.cat]||c.cat;if(c.dec.split(/\s+/).length<3||tx.length<40)return null;
+const sc=CH.map(r=>{const[k,...n]=r.split('^');return{n,m:k[0]=='@'?(k.slice(1)==dm?.5:0):(tx.match(new RegExp(k,'g'))||[]).length}}).filter(x=>x.m>0).sort((a,b)=>b.m-a.m),kw=sc.filter(x=>x.m>=1),L=(kw.length>=4?kw:sc).slice(0,6),R=[],used=new Set();let q=0;
+L.forEach(({n})=>{let par='r';n.forEach(s=>{const[t,d,k,cc,i,u,h]=s.split('~');if(used.has(t))return;used.add(t);const id='g'+q++,us=c.ks.find(x=>x.toLowerCase().includes(k.toLowerCase().slice(0,5)));R.push({id,p:par,t,d,k:us||k,c:cc,i:+i,u:+u,h:Math.min(+h,Math.max(1,c.h))});par=id})});
+if(c.con)R.push({id:'gc',p:'r',t:'Stated constraint narrows the options',d:'Constraint given: “'+cut(c.con,90)+'” — responses must work within it.',k:'All',c:'o',i:-1,u:2,h:1});
+return R.filter(x=>x.p==='r').length>=2?R:null}
+function expand(id){const N=cur().nodes,n=N.find(x=>x.id===id),x=cut(n.t,30),m={f:'Costs are absorbed or passed on',s:'Trust and goodwill shift',o:'Delays and rework accumulate',e:'The impact moves elsewhere',c:'Community mood shifts'}[n.c],
+T=n.i<0?[['Workarounds emerge around “'+x+'”','People improvise informal fixes that may be uneven',n.k,'o',0,2,1],['Pressure builds to review the decision','Repeated problems prompt decision-makers to revisit it','Decision-makers','s',0,2,1],[m+' after “'+x+'”','If unresolved, the problem keeps costing '+n.k,n.k,n.c,-1,3,2]]:n.i>0?[['Others copy the benefit of “'+x+'”','Visible success encourages similar practices','Community','c',1,2,1],['Dependence on “'+x+'” builds','Reversing it later becomes harder and costlier',n.k,'o',-1,3,2],['Gains are reinvested elsewhere','Savings or goodwill fund other priorities','Decision-makers','f',1,3,2]]:[['Effects of “'+x+'” become clearer','Early signals reveal who gains and who loses',n.k,'s',0,2,1],['Debate over adjusting “'+x+'”','Stakeholders argue for tweaks or reversal','Decision-makers','s',0,3,2]];
+snap();T.forEach((a,j)=>N.push({src:'local',id:'x'+Date.now().toString(36)+j,p:id,t:a[0],d:a[1],k:a[2],c:a[3],i:a[4],u:a[5],h:Math.min(3,n.h+a[6])}));st.col.delete(id);edited();toast('Rule-based (local) follow-ups added — use the ✨ button for Gemini',2500)}
+$('#cb').onclick=()=>{const v=i=>$(i).value.trim(),dec=v('#c3'),t=v('#c1')||dec;if(!dec)return toast('Please enter the initial decision');
+const ks=v('#c5').split(',').map(x=>x.trim()).filter(Boolean).slice(0,5),h=+$('#c6').value,R=[],ad=(p,t,d,k,hh,c,i,u)=>{const id='g'+R.length;R.push({id,p,t,d,k,h:Math.min(3,hh),c,i,u});return id};
+(ks.length?ks:['Everyone']).forEach(k=>{const a=ad('r','Impact on '+k,'Exploratory: how '+k+' may first experience this change.',k,0,'s',0,2);ad(a,k+' adapt or resist','Exploratory: reactions may build up over time.',k,h+1,'c',0,3)});
+const rs=ad('r','Resource shift','Exploratory: time, money or effort is reallocated.','All',0,'f',-1,2);ad(rs,'New norm forms','Exploratory: the change may become routine, or be reversed.','All',3,'o',1,3);if(v('#c7'))ad('r','Constraint: '+cut(v('#c7'),20),v('#c7'),'All',0,'o',-1,2);
+const g=(AI.g&&AI.g.dec===dec?AI.g.n:null)||gen({t,d:v('#c2'),dec,cat:$('#c4').value,ks,h,con:v('#c7')});if(!g)return toast('Needs more detail: describe the decision in a full sentence and add a description, stakeholders or constraints.',5000);const nodes=[{id:'r',p:null,t:dec,d:v('#c2')||dec,k:'All',h:h,c:'o',i:0,u:1},...g];SC.push({id:'c'+Date.now(),n:t,d:(v('#c2')||dec)+' ['+$('#c4').value+(AI.g&&AI.g.dec===dec?', Gemini-generated, hypothetical]':', exploratory template]'),meta:{category:$('#c4').value,constraints:v('#c7'),stakeholders:ks,explain:(AI.g&&AI.g.ex)||null},custom:true,ai:AI.g&&AI.g.dec===dec?1:0,f:[{n:dec,nodes}]});AI.g=null;save();openS(SC.length-1);go('play');toast('Scenario created — edit nodes in the right panel')};
+/* ===== RIPPLE AI 2.0: Gemini client (calls the local server at /api/ai; no key in the browser) ===== */
+const AI={busy:false,cache:{},g:null};
+async function ai(action,payload,nc){const k=action+JSON.stringify(payload);if(!nc&&AI.cache[k])return AI.cache[k];if(AI.busy){toast('Gemini is still working on the previous request…');return null}
+AI.busy=true;toast('✨ Gemini is thinking…',25000);try{const r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,payload})});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'AI backend unavailable ('+r.status+'). Is the local server running (npm start) with GEMINI_API_KEY in your .env file?');toast('Done',800);return nc?j:(AI.cache[k]=j)}catch(e){toast('AI error: '+e.message,6000);return null}finally{AI.busy=false}}
+const ctx=()=>{const sc=SC[st.s],f=cur(),n=sel();return{scenario:sc.n,meta:sc.meta||null,stakeholders:stks(),description:sc.d,decision:f.nodes[0].t,future:f.n,otherFutures:sc.f.filter(x=>x!==f).map(x=>({name:x.n,decision:x.nodes[0].d,nodes:x.nodes.slice(1,40).map(y=>y.t)})),selected:n?{id:n.id,title:n.t,description:n.d,stakeholder:n.k,why:n.why}:null,nodes:f.nodes.map(x=>({id:x.id,parentId:x.p,title:x.t,stakeholder:x.k,impact:x.i,horizon:TN[x.h],why:x.why}))}};
+const CM={financial:'f',social:'s',psychological:'s',behavioural:'s',accessibility:'s',safety:'s',reputation:'s',environmental:'e',operational:'o',technological:'o',legal:'o',strategic:'o'},HM={immediate:0,short:1,medium:2,long:3},IM={positive:1,negative:-1,neutral:0,mixed:0},UM={low:1,medium:2,high:3};
+function explainHTML(x){x=x||{};const R=[['What is happening?','whatIsHappening'],['Why does it matter?','whyItMatters'],['Who is affected and how?','whoIsAffected'],['What is the main conflict?','mainConflict'],['What could go right?','couldGoRight'],['What could go wrong?','couldGoWrong'],['What should we explore?','whatToExplore'],['30-second presentation explanation','pitch30']];return`<div class="card ai" style="margin:8px 0">${R.map(a=>x[a[1]]?`<p style="margin:6px 0"><b>${a[0]}</b><br>${esc(x[a[1]])}</p>`:'').join('')}<p class="warn">Gemini’s interpretation — hypothetical, check it against your real situation.</p></div>`}
+const GENX=/adapt or resist|may react|react negatively|face challenges|experience difficulties|situation may change|management faces/i;
+function fromAI(a,ex=[],pid='r'){const ids=new Set(ex.map(n=>n.id)),ti=new Set(ex.map(n=>n.t.toLowerCase())),map={},out=[];
+(a||[]).forEach(n=>{const t=String(n.title||'').trim();if(!t||ti.has(t.toLowerCase())||GENX.test(t+' '+n.description)||String(n.description||'').length<25||!String(n.stakeholder||'').trim()||String(n.causalReason||'').length<20)return;
+let p=(!n.parentId||n.parentId==='r')?pid:(map[n.parentId]||(ids.has(n.parentId)?n.parentId:null));if(p===null)return;
+const id='a'+Date.now().toString(36)+out.length;map[n.id]=id;ti.add(t.toLowerCase());out.push({src:'ai',id,p,t,d:String(n.description||''),k:n.stakeholder||'All',h:HM[n.timeHorizon]??2,c:CM[n.category]||'o',i:IM[n.impact]??0,u:UM[n.uncertainty]||2,why:n.causalReason||'',as:n.assumptions||[],cd:n.conditions||[],mt:n.possibleMitigation||[],mx:n.impact==='mixed'})});return out}
+function aiBox(n){const L=(t,a)=>a&&a.length?`<p class="m" style="margin:2px 0"><b>${t}:</b> ${a.map(esc).join('; ')}</p>`:'';
+return`<div class="card ai" style="margin:8px 0;padding:10px">${n.why?`<p style="margin:2px 0"><b>Why (parent → this):</b> ${esc(n.why)}</p>`:''}${n.mx?'<p class="m" style="margin:2px 0">Mixed impact</p>':''}${L('Conditions',n.cd)}${L('Assumptions',n.as)}${L('Possible mitigation',n.mt)}<div class="tabs">${[['expand','✨ Expand with Gemini (AI)'],['why','Why could this happen?'],['prevent','What could prevent this?'],['alt','Explore an alternative'],['over','Overlooked consequence'],['challenge','Challenge this outcome'],['simple','Explain in simple words']].map(a=>`<button class="chip" data-ai="${a[0]}">✨ ${a[1]}</button>`).join('')}</div><div class="m" style="white-space:pre-wrap">${esc(n.ax||'')}</div></div>`}
+$('#pn').addEventListener('click',e=>{const a=e.target.dataset.ai;if(a)aiAct(a)});async function aiAct(a){const n=sel();if(!a||!n)return;
+if(a=='expand'||a=='over'||a=='alt'){const r=await ai('expand_consequence',{ctx:ctx(),mode:a,nodeId:n.id});if(!r)return;const add=fromAI(r.nodes,cur().nodes,a=='over'?'r':n.id);if(!add.length)return toast('No new distinct consequences were returned');if(a=='alt')add.forEach(x=>x.alt=1);snap();cur().nodes.push(...add);st.col.delete(n.id);edited();toast(add.length+' Gemini consequence(s) added')}
+else{const r=await ai('explain_consequence',{ctx:ctx(),mode:a,nodeId:n.id});if(!r)return;n.ax=(r.text||'')+(r.bullets&&r.bullets.length?'\n• '+r.bullets.join('\n• '):'');save();panel()}}
+$('#aib').onclick=async()=>{const text=$('#aitx').value.trim();if(text.length<8)return toast('Please describe your situation first');const r=await ai('generate_scenario',{text:text.slice(0,2000),extra:$('#aix').value.trim().slice(0,800)},1);if(!r)return;
+$('#c1').value=r.title||'';$('#c2').value=r.description||'';$('#c3').value=(r.decision||'').trim();[...$('#c4').options].forEach(o=>{if(o.text==r.category)$('#c4').value=o.text});$('#c5').value=(r.stakeholders||[]).join(', ');$('#c6').value=Math.max(0,['immediate','short','medium','long'].indexOf(r.horizon));$('#c7').value=r.constraints||'';
+const n=fromAI(r.nodes);AI.g=n.length>=4?{dec:(r.decision||'').trim(),n,ex:r.explain}:null;const li=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+H($('#aio'),explainHTML(r.explain)+`<p><b>How Gemini understood it:</b> ${esc(r.understood)}</p><p class="m"><b>Assumptions (made by Gemini, not stated by you):</b></p><ul class="m">${li(r.assumptions)||'<li>None</li>'}</ul><p class="m"><b>Unknown:</b></p><ul class="m">${li(r.unknowns)||'<li>None noted</li>'}</ul>${r.clarification?`<p class="warn">Question: ${esc(r.clarification)} (add the answer under “Anything else” and regenerate)</p>`:''}<p>${AI.g?`✅ ${n.length} causal consequences prepared. Review the fields below, then press <b>Create scenario</b>.`:'⚠ Gemini returned too few valid nodes; the local rule engine will be used.'}</p>`)};
+$('#v-compare').addEventListener('click',async e=>{if(e.target.id!='gaf')return;const sc=SC[st.s];if(sc.f.length>=3)return toast('You already have 3 futures');const r=await ai('generate_alternatives',{ctx:ctx()});if(!r)return;let c=0;(r.futures||[]).slice(0,3-sc.f.length).forEach(f=>{const nodes=fromAI(f.nodes);if(nodes.length<3)return;c++;sc.f.push({n:f.name,ai:1,nodes:[{id:'r',p:null,t:f.name,d:f.decision,k:'All',h:0,c:'o',i:0,u:1},...nodes]})});save();cmp();toast(c?c+' Gemini alternative future(s) added':'No usable alternatives returned')});
+const show=(el,r,w)=>{el.style.display='block';H(el,`<p style="white-space:pre-wrap">${esc(r.text)}</p><ul>${(r.bullets||[]).map(b=>`<li>${esc(b)}</li>`).join('')}</ul><p class="warn">${w}</p>`)};
+$('#v-impact').addEventListener('click',async e=>{if(e.target.id!='aim')return;const r=await ai('analyze_impact',{ctx:ctx()});if(r)show($('#aiout'),r,'Gemini’s reading of the current graph — hypothetical, not a forecast.')});
+$('#v-report').addEventListener('click',async e=>{if(e.target.id=='pm')return present();if(e.target.id!='arp')return;const r=await ai('generate_report',{ctx:ctx()});if(r)show($('#rpai'),r,'AI-written from the current graph. Hypothetical analysis.')});
+const CHT=[];function chatUI(){H($('#cm'),CHT.map(m=>`<p class="${m.r=='u'?'':'m'}"><b>${m.r=='u'?'You':'RIPPLE AI'}:</b> ${esc(m.t)}</p>`).join('')||'<p class="m">Ask anything about the active scenario or selected node.</p>');$('#cm').scrollTop=1e5}
+$('#ab').onclick=()=>{$('#cp').classList.toggle('on');chatUI()};$('#cc').onclick=()=>{CHT.length=0;chatUI()};
+$('#cs2').onclick=async()=>{const q=$('#cq').value.trim();if(!q)return;$('#cq').value='';CHT.push({r:'u',t:q});chatUI();const r=await ai('ask_ripple',{ctx:ctx(),q,hist:CHT.slice(-9,-1)},1);CHT.push({r:'a',t:r?r.text:'Sorry — the AI request failed.'});chatUI()};
+$('#cq').onkeydown=e=>{if(e.key=='Enter')$('#cs2').click()};
+function present(){go('play');setTimeout(()=>{const N=cur().nodes,sc=SC[st.s],order=[];st.col.clear();(function w(i){order.push(i);N.filter(x=>x.p===i).forEach(k=>w(k.id))})('r');let i=0;const badge=sc.custom?(sc.ai?'Saved Gemini-generated scenario':'Saved user-built scenario'):'Preloaded demonstration — not a live Gemini result';
+const go2=()=>{const n=N.find(x=>x.id===order[i]);st.sel=n.id;draw();ctr(n.id);panel();H($('#pp'),`<span class="chip">${badge}</span> <b>${i+1}/${order.length}</b> <span class="m">· Future ${'ABC'[st.f]}: ${esc(cur().n)}</span><h3>${esc(n.t)}</h3><p>${esc(n.d)}</p>${n.why?`<p class="m"><b>Why:</b> ${esc(n.why)}</p>`:''}${n.as&&n.as.length?`<p class="m"><b>Assumptions:</b> ${n.as.map(esc).join('; ')}</p>`:''}<p class="m">Stakeholder: ${esc(n.k)} · ${n.id==='r'?'Decision':TN[n.h]+' · Uncertainty '+UN[n.u]+' · '+(n.i>0?'Positive':n.i<0?'Negative':'Neutral/mixed')}</p><button class="btn" id="pv">‹ Prev</button> <button class="btn p" id="nx">Next ›</button> <button class="btn" id="px">Exit</button><span class="warn"> Hypothetical simulation.</span>`);
+$('#pv').onclick=()=>{i=Math.max(0,i-1);go2()};$('#nx').onclick=()=>{i=Math.min(order.length-1,i+1);go2()};$('#px').onclick=()=>$('#pp').classList.remove('on')};
+draw();fit();$('#pp').classList.add('on');go2()},80)}
+const V=['home','play','compare','impact','create','report'],go=v=>{location.hash=v};
+function route(){let v=location.hash.slice(1);if(!V.includes(v))v='home';V.forEach(x=>$('#v-'+x).classList.toggle('on',x==v));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash=='#'+v));({play:()=>{all();setTimeout(fit,30)},compare:cmp,impact:imp,report:rep,create(){},home(){}})[v]();scrollTo(0,0)}
+addEventListener('hashchange',route);addEventListener('resize',()=>{if(location.hash=='#play')fit()});
+(function(){let s='',c=[300,210];const ang=i=>i*Math.PI*2/6-1.2;s+='<circle class="pl" cx="300" cy="210" r="20"/><circle class="pl" cx="300" cy="210" r="20" style="animation-delay:1.7s"/>';
+for(let i=0;i<6;i++){const x=300+120*Math.cos(ang(i)),y=210+120*Math.sin(ang(i)),d=i*.25+.3,cl=['#34d399','#f87171','#34d399','#fb923c','#f87171','#34d399'][i];s+=`<line class="l" x1="300" y1="210" x2="${x}" y2="${y}" stroke="#4f6bd8" style="animation-delay:${d}s"/>`;
+for(let j=-1;j<=1;j+=2){const a=ang(i)+j*.3,x2=300+195*Math.cos(a),y2=210+195*Math.sin(a);s+=`<line class="l" x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="#34407a" style="animation-delay:${d+.7}s"/><circle class="n" cx="${x2}" cy="${y2}" r="7" fill="#a56bff" style="animation-delay:${d+1.2}s"/>`}
+s+=`<circle class="n" cx="${x}" cy="${y}" r="12" fill="${cl}" style="animation-delay:${d+.5}s"/>`}
+H($('#hs'),s+'<circle class="n" cx="300" cy="210" r="22" fill="#4f8cff"/>')})();
+H($('#feat'),SC.slice(0,6).map((s,i)=>`<div class="card sc" data-s="${i}"><h3>${esc(s.n)}</h3><p class="m">${esc(s.d)}</p><span class="chip">${s.f.length} futures</span><span class="chip">${s.f[0].nodes.length-1}+ consequences</span></div>`).join(''));
+$('#feat').onclick=e=>{const c=e.target.closest('[data-s]');if(c){openS(+c.dataset.s);go('play')}};
+const md=$('#md');$('#hq').onclick=()=>md.classList.add('on');$('#mc').onclick=()=>{md.classList.remove('on');try{localStorage.setItem('rp.t','1')}catch(e){}};
+const sl=ms=>new Promise(r=>setTimeout(r,ms));
+$('#demo').onclick=async()=>{openS(0);go('play');await sl(600);toast('Cancelling the festival sets off a chain reaction…',2200);await sl(2400);st.col.clear();draw();fit();toast('Expanding every branch',2000);await sl(2300);st.sel='h';draw();ctr('h');panel();toast('Highlighted path: from the decision to “Sponsors pull back”',2600);await sl(2800);st.sel=null;st.stk=new Set(['Vendors']);leftP();draw();fit();panel();toast('Stakeholder lens: Vendors only',2400);await sl(2600);st.stk.clear();st.tm=3;leftP();tl();draw();toast('Time machine: long-term (1–5 years)',2400);await sl(2600);st.tm=-1;st.f=2;rs0();toast('What if it moved online? A different graph appears',2800);await sl(3000);go('compare');toast('Compare the parallel futures side by side',3000)};
+try{if(!localStorage.getItem('rp.t'))md.classList.add('on')}catch(e){}
+initCol();route();
+</script></body></html>
